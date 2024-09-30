@@ -10,7 +10,6 @@
 #include "ECG.h"
 #include "Gauge.h"
 #include "RawFile.h"
-
 #include "DFRobot_MAX30102.h"
 
 DFRobot_MAX30102 particleSensor;
