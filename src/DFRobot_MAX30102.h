@@ -254,6 +254,9 @@ public:
                            uint8_t pulseWidth = PULSEWIDTH_411, uint8_t adcRange = ADCRANGE_4096);
 
   
+  uint32_t ReadOnTime();
+
+
   /*!
    *@brief get red value
    *@return Red light reading
@@ -444,6 +447,7 @@ private:
 
   void writeReg(uint8_t reg, const void* pBuf, uint8_t size);
   uint8_t readReg(uint8_t reg, const void* pBuf, uint8_t size);
+
 
 private:
   TwoWire *_pWire;

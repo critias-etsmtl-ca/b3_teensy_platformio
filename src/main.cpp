@@ -67,7 +67,7 @@ void setup() {
 
 
    particleSensor.sensorConfiguration(/*ledBrightness=*/0x1F, /*sampleAverage=*/SAMPLEAVG_4, \
-                                  /*ledMode=*/MODE_MULTILED, /*sampleRate=*/SAMPLERATE_1000, \
+                                  /*ledMode=*/MODE_REDONLY, /*sampleRate=*/SAMPLERATE_1000, \
                                   /*pulseWidth=*/PULSEWIDTH_411, /*adcRange=*/ADCRANGE_4096);
 
 

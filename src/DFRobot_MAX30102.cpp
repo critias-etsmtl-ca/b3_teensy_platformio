@@ -459,3 +459,19 @@ uint8_t DFRobot_MAX30102::readReg(uint8_t reg, const void* pBuf, uint8_t size)
   }
   return size;
 }
+
+uint32_t DFRobot_MAX30102::ReadOnTime()
+{
+    uint8_t temp[3];
+    uint8_t tempex;
+    uint32_t tempBuf=0;
+    
+    readReg(MAX30102_FIFODATA, temp, 3);
+    tempex = temp[0];
+    temp[0] = temp[2];
+    temp[2] = tempex;
+
+    memcpy(&tempBuf, temp, 3*sizeof(temp[0]));
+    tempBuf &= 0x3FFFF;
+    return tempBuf;
+}
