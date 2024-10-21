@@ -1,3 +1,4 @@
+#include <main.h>
 #include <Bounce.h>
 #include <Audio.h>
 #include <Wire.h>
@@ -12,35 +13,33 @@
 #include "RawFile.h"
 #include "DFRobot_MAX30102.h"
 
+//hardware objects :
 DFRobot_MAX30102 particleSensor;
+AudioShield AudioMic;  
 
-//Boutons physiques :
+//Software Object
+RawFile RawFile;
+
+//Time objects :
+unsigned long lastLight = 0;    // Temps auquel la led à changer d'état pour la dernière fois
+unsigned long currentTime = 0;  // Temps au début de chaque loop (main)
+unsigned long startTime = 0;    // Temps de début de l'enregistrement sur carte SD
+
+//Pins Definition :
+const int chipSelect = BUILTIN_SDCARD;  // Select the right chip number for SPI communication
+int ledpin = 13;                        // Pin de la LED (13 pour celle intégrée à la TEENSY
 int stopPin = 3;
 int recPin = 2;
 
-// Bounce objects to easily and reliably read the buttons
-Bounce buttonRecord = Bounce(recPin, 8);
-Bounce buttonStop = Bounce(stopPin, 8);  // 8 = 8 ms debounce time
+//State variables :
+volatile bool Record = 0;
+volatile bool Start_Recording_Button_First_Clicked=1;
+volatile bool Stop_Recording_Button_First_Clicked=1;
 
-//Global objects :
-AudioShield AudioMic;  // Créationde l'objet AudioMic de la classe AudioShield (avec les paramètre du constructeur)
-RawFile RawFile;
-//Time objects :
-int lastLight = 0;    // Temps auquel la led à changer d'état pour la dernière fois
-int currentTime = 0;  // Temps au début de chaque loop (main)
-int startTime = 0;    // Temps de début de l'enregistrement sur carte SD
-
-
-//Private local function
-void blinkingLight();
-
-
-//Others Global variables :
-const int chipSelect = BUILTIN_SDCARD;  // Select the right chip number for SPI communication
-int ledpin = 13;                        // Pin de la LED (13 pour celle intégrée à la TEENSY
-int mode = 0;                           // Intialisation de l'état de la machine à états
-bool buffer_flag = false;               // Booléen permettant de savoir quand les buffers audio sont remplis
-
+//ISR Params
+const unsigned long debounceDelay = 10;
+volatile unsigned long lastRecInterruptTime = 0;
+volatile unsigned long lastStopInterruptTime = 0;
 
 /**
  * @brief Fonction de configuration exécutée une seule fois au démarrage du programme.
@@ -59,6 +58,9 @@ void setup() {
   pinMode(recPin, INPUT_PULLUP);
   pinMode(stopPin, INPUT_PULLUP);
 
+  attachInterrupt(digitalPinToInterrupt(recPin), recISR, FALLING);
+  attachInterrupt(digitalPinToInterrupt(stopPin), stopISR, FALLING);
+
 
   while (!particleSensor.begin()) {
     Serial.println("MAX30102 was not found");
@@ -70,13 +72,6 @@ void setup() {
                                   /*ledMode=*/MODE_REDONLY, /*sampleRate=*/SAMPLERATE_1000, \
                                   /*pulseWidth=*/PULSEWIDTH_411, /*adcRange=*/ADCRANGE_4096);
 
-
-  // Initialize the SD card
-  while (!(SD.begin(BUILTIN_SDCARD))) {
-    // stop here if no SD card, but print a message
-    Serial.println("Unable to access the SD card");
-    delay(500);
-  }
 
 }
 
@@ -96,43 +91,38 @@ void setup() {
  *   - Si le mode est 1 (mode avec écriture sur carte SD) et le bouton `buttonStop` est appuyé, on arrête l'enregistrement sur la carte SD en appelant `RawFile.stopRecording()`, on éteint la LED (`digitalWrite(ledpin, LOW)`), et on passe au mode 0 (mode sans écriture sur carte SD).
  *   - Si le mode est 1 et le bouton `buttonStop` n'est pas appuyé, on continue l'enregistrement sur la carte SD en appelant `RawFile.continueRecording()`, et on fait clignoter la LED en appelant `blinkingLight()` pour informer l'utilisateur que le système enregistre sur la carte SD.
  */
-void loop() {
-  // Dans tous les cas :
-  currentTime = millis();  //On prend le temps de début de la boucle
-  buttonRecord.update();   //On vérifie l'état du bouton record
-  buttonStop.update();     //On vérifie l'état du bouton stop
+void loop() 
+{
+  currentTime = millis(); 
 
-  RawFile.Recording(currentTime - startTime);
+  RawFile.Streaming_And_Recording_If(currentTime - startTime);
 
+  startTime = currentTime;
 
-  // Machine à états :
-  switch (mode) {
-    case 0:                              //Mode sans écriture sur carte SD
-      if (buttonRecord.fallingEdge()) 
-      {  // Si on appui sur le bouton Play :
-        RawFile.startRecording();
-        startTime = currentTime;  // Relevé du temps de commencement de l'enregistrement
-        mode = 1;                 // On passe au mode 1 (mode AVEC écriture sur la carte SD)
-      } 
-      else 
-      {                    // Sinon :
-        RawFile.continueJustStreaming();
-      }
-      break;
-    case 1:                            //Mode avec écriture sur carte SD
-      if (buttonStop.fallingEdge()) 
-      {  // Si on appui sur le bouton Stop :
-        RawFile.stopRecording();
-        digitalWrite(ledpin, LOW);  // On éteint la LED (qui clignotait si ce n'est pas le premier enregistrement depuis que la Teensy est allumée
-        mode = 0;                   // On passe au mode 0 (mode SANS écriture sur la carte SD)
-      } 
-      else 
-      {                      // Sinon :
-        RawFile.continueRecording();
-      }
-      blinkingLight();  // On fait clignoter la LED pour informer l'utilisateur que le système enregistre sur la carte SD
-      break;
+  if(Record&&Start_Recording_Button_First_Clicked)
+  {
+    if (!(SD.begin(BUILTIN_SDCARD))) 
+    {
+      Serial.println("Unable to access the SD card");
+      return;
+    }
+    RawFile.Creat_The_File();
+    Start_Recording_Button_First_Clicked=0;
+    Stop_Recording_Button_First_Clicked=1;
   }
+
+  if(!Record&&Stop_Recording_Button_First_Clicked)
+  {
+    RawFile.CleanbufferAndCloseFile();
+    Stop_Recording_Button_First_Clicked=0;
+    Start_Recording_Button_First_Clicked=1;
+  }
+  if(Record)
+  {
+    digitalWrite(ledpin, LOW);  // On éteint la LED (qui clignotait si ce n'est pas le premier enregistrement depuis que la Teensy est allumée
+    blinkingLight();  // On fait clignoter la LED pour informer l'utilisateur que le système enregistre sur la carte SD
+  }
+
 }
 
 /**
@@ -150,3 +140,24 @@ void blinkingLight() {
   }
 }
 
+// Interrupt Service Routine (ISR) for record button
+void recISR() {
+  unsigned long currentTime = millis();
+  if (currentTime - lastRecInterruptTime > debounceDelay) {
+    // Execute only if the last interrupt was more than debounceDelay ago
+    Serial.println("Record button pressed!");
+    Record=1;
+    lastRecInterruptTime = currentTime;
+  }
+}
+
+// Interrupt Service Routine (ISR) for stop button
+void stopISR() {
+  unsigned long currentTime = millis();
+  if (currentTime - lastStopInterruptTime > debounceDelay) {
+    // Execute only if the last interrupt was more than debounceDelay ago
+    Serial.println("Stop button pressed!");
+    Record=0;
+    lastStopInterruptTime = currentTime;
+  }
+}

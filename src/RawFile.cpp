@@ -22,7 +22,7 @@ extern AudioShield AudioMic;
  * Une fois le nom de fichier généré, un fichier est ouvert en mode écriture (FILE_WRITE) pour l'enregistrement des données.
  * Si aucun nom de fichier disponible n'a pu être généré, un message d'erreur est affiché sur le port série.
  */
-void RawFile::startRecording() {
+void RawFile::Creat_The_File() {
   Serial.println("startRecording");
 
   while (SD.exists(fileName1)) {
@@ -41,9 +41,7 @@ void RawFile::startRecording() {
 }
 
 
-RawFile::RawFile() {
-  record_flag = false;
-}
+RawFile::RawFile() {}
 
 /**
  * @brief Effectue l'acquisition des données du fichier brut (RawFile).
@@ -83,10 +81,10 @@ bool RawFile::acquire(int currentTime) {
  *
  * @param currentTime Le temps actuel utilisé pour l'acquisition des données.
  */
-void RawFile::Recording(int currentTime) {
+void RawFile::Streaming_And_Recording_If(int currentTime) {
 
   if (RawFile::acquire(currentTime)) {
-    if (record_flag) {
+    if (Record) {
       byte buffer[SIZE_BUFFER];
       byte* ptr = buffer;
 
@@ -95,55 +93,15 @@ void RawFile::Recording(int currentTime) {
       memcpy(ptr, &csvData, sizeof(csvData));
 
       frec.write(buffer, sizeof(buffer));
+      
+      frec.flush();
     }
-    static long int tx = 0;
-    char FileBuffer[50];
-    // Faire la meme chose pour l'ecriture SD static int tx = 0;
-    tx++;
-    
-    if (tx == 20) {
-      sprintf(FileBuffer, "%d,%d,%d,%d,%d,%f,%f,%f",
-              csvData.currentTime,
-              csvData.earHB,
-              csvData.heartHB,
-              csvData.breath,
-              csvData.therm,
-              csvData.accelx,
-              csvData.accely,
-              csvData.accelz);
-      Serial.println(FileBuffer);
-      tx = 0;
-    }
+
     _ComUART1.mainUART(csvData.earHB, csvData.heartHB / 3, csvData.breath/3 , csvData.therm / 2, csvData.accelx * 15, csvData.accely * 15, csvData.accelz * 15);
+
   }
 }
 
-/**
- * @brief Poursuit l'enregistrement des données.
- *
- * Cette fonction permet de continuer l'enregistrement des données en activant le drapeau record_flag.
- * Si le drapeau record_flag est actuellement désactivé (false), la fonction l'active (true) pour autoriser
- * l'enregistrement des données dans le fichier SD lors des appels ultérieurs à la fonction RawFile::Recording.
- */
-void RawFile::continueRecording() {
-  if (record_flag == false) {
-    record_flag = true;
-  }
-}
-
-
-/**
- * @brief Continue uniquement la diffusion en continu des données.
- *
- * Cette fonction permet de désactiver l'enregistrement des données dans le fichier SD en désactivant le drapeau record_flag.
- * Si le drapeau record_flag est actuellement activé (true), la fonction le désactive (false) pour arrêter l'enregistrement des données
- * dans le fichier SD lors des appels ultérieurs à la fonction RawFile::Recording.
- */
-void RawFile::continueJustStreaming() {
-  if (record_flag == true) {
-    record_flag = false;
-  }
-}
 
 
 /**
@@ -155,22 +113,9 @@ void RawFile::continueJustStreaming() {
  * - Ferme le fichier actuellement ouvert (frec) pour l'enregistrement des données.
  * - Affiche un message sur le port série indiquant que l'enregistrement a été arrêté.
  */
-void RawFile::stopRecording() {
+void RawFile::CleanbufferAndCloseFile() {
   AudioMic.cleaningBuffer();
-  record_flag = false;
   frec.close();
   Serial.println("Stop Recording");
 }
 
-/**
- * @brief Définit l'état du drapeau d'enregistrement (record_flag).
- *
- * Cette fonction est utilisée pour définir l'état du drapeau d'enregistrement (record_flag).
- * Le drapeau record_flag est utilisé pour contrôler si l'enregistrement des données dans le fichier SD est activé ou désactivé.
- *
- * @param flag La valeur booléenne qui sera assignée au drapeau d'enregistrement (record_flag).
- *             Si flag est true, l'enregistrement des données sera activé. Si flag est false, l'enregistrement sera désactivé.
- */
-void RawFile::setRecordFlag(bool flag) {
-  record_flag = flag;
-}

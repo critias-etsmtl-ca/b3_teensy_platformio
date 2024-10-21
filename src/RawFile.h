@@ -7,6 +7,10 @@
 #include "Gauge.h"
 #include "ComUART.h"
 
+extern volatile bool Record;
+extern volatile bool Start_Recording_Button_First_Clicked;
+extern volatile bool Stop_Recording_Button_First_Clicked;
+
 typedef struct {
   int currentTime;
   int16_t earHB;
@@ -24,16 +28,12 @@ class RawFile {
 public:
   RawFile();
   bool acquire(int currentTime);
-  void startRecording();
-  void Recording(int currentTime);
-  void continueRecording();
-  void continueJustStreaming();
-  void stopRecording();
-  void setRecordFlag(bool flag);
+  void Creat_The_File();
+  void Streaming_And_Recording_If(int currentTime);
+  void CleanbufferAndCloseFile();
   File frec;
   csvData csvData;
 private:
-  bool record_flag;
   Gauge _Breathing;  // Create Gauge object with the Gauge class
   PPG _SignalPPG;    // Create signalPPG object with the PPG class
   ECG _SignalECG;    // Create signalECG object with the ECG class
