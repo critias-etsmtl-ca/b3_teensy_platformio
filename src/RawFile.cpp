@@ -22,7 +22,7 @@ extern AudioShield AudioMic;
  * Une fois le nom de fichier généré, un fichier est ouvert en mode écriture (FILE_WRITE) pour l'enregistrement des données.
  * Si aucun nom de fichier disponible n'a pu être généré, un message d'erreur est affiché sur le port série.
  */
-void RawFile::Creat_The_File() {
+uint8_t RawFile::Creat_The_File() {
   Serial.println("startRecording");
 
   while (SD.exists(fileName1)) {
@@ -33,11 +33,12 @@ void RawFile::Creat_The_File() {
       fileName1[BASE_NAME_SIZE]++;
     } else {
       Serial.println(("Can't create file name"));
-      return;
+      return 0;
     }
   }
 
   frec = SD.open(fileName1, FILE_WRITE);
+  return 1;
 }
 
 
@@ -94,7 +95,7 @@ void RawFile::Streaming_And_Recording_If(int currentTime) {
 
       frec.write(buffer, sizeof(buffer));
       
-      frec.flush();
+      //frec.flush();
     }
 
     _ComUART1.mainUART(csvData.earHB, csvData.heartHB / 3, csvData.breath/3 , csvData.therm / 2, csvData.accelx * 15, csvData.accely * 15, csvData.accelz * 15);

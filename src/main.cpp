@@ -106,7 +106,9 @@ void loop()
       Serial.println("Unable to access the SD card");
       return;
     }
-    RawFile.Creat_The_File();
+    if(!RawFile.Creat_The_File())
+      return;
+
     Start_Recording_Button_First_Clicked=0;
     Stop_Recording_Button_First_Clicked=1;
   }

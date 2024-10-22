@@ -28,7 +28,7 @@ class RawFile {
 public:
   RawFile();
   bool acquire(int currentTime);
-  void Creat_The_File();
+  uint8_t Creat_The_File();
   void Streaming_And_Recording_If(int currentTime);
   void CleanbufferAndCloseFile();
   File frec;
