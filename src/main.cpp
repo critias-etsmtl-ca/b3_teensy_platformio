@@ -104,10 +104,14 @@ void loop()
     if (!(SD.begin(BUILTIN_SDCARD))) 
     {
       Serial.println("Unable to access the SD card");
+      Record=0;
       return;
     }
     if(!RawFile.Creat_The_File())
+    {  
+      Record=0;
       return;
+    }
 
     Start_Recording_Button_First_Clicked=0;
     Stop_Recording_Button_First_Clicked=1;
@@ -121,7 +125,6 @@ void loop()
   }
   if(Record)
   {
-    digitalWrite(ledpin, LOW);  // On éteint la LED (qui clignotait si ce n'est pas le premier enregistrement depuis que la Teensy est allumée
     blinkingLight();  // On fait clignoter la LED pour informer l'utilisateur que le système enregistre sur la carte SD
   }
 

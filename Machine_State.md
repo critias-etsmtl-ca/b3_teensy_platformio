@@ -18,13 +18,13 @@ stateDiagram-v2
 
     if_state2-->Creat_File : if(SD Exists)
 
-    if_state2 --> Stream : SD Not Exists
+    if_state2 --> Stream : if(SD Not Exists)
 
     Creat_File --> if_state3 : 
 
     if_state3 --> RecordAndStream : if(File Created Successfully)
 
-    if_state3 --> Stream : Can't create file name
+    if_state3 --> Stream : if(Can't create file name)
 
     RecordAndStream --> CleanBufferAndCloseFile : Click on Stop Recording Button
 
