@@ -97,8 +97,6 @@ void loop()
 
   RawFile.Streaming_And_Recording_If(currentTime - startTime);
 
-  startTime = currentTime;
-
   if(Record&&Start_Recording_Button_First_Clicked)
   {
     if (!(SD.begin(BUILTIN_SDCARD))) 
@@ -115,6 +113,7 @@ void loop()
 
     Start_Recording_Button_First_Clicked=0;
     Stop_Recording_Button_First_Clicked=1;
+    startTime = currentTime;
   }
 
   if(!Record&&Stop_Recording_Button_First_Clicked)
@@ -122,6 +121,7 @@ void loop()
     RawFile.CleanbufferAndCloseFile();
     Stop_Recording_Button_First_Clicked=0;
     Start_Recording_Button_First_Clicked=1;
+    digitalWrite(ledpin, LOW);
   }
   if(Record)
   {

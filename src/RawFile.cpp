@@ -14,6 +14,12 @@ char fileName1[] = FILE_BASE_NAME "00.raw";
 //extern Sensors Sensors;
 extern AudioShield AudioMic;
 
+
+uint32_t current;
+uint32_t last;
+uint32_t difference;
+uint64_t SaveTime=0;
+
 /**
  * @brief Démarre l'enregistrement des données dans un fichier.
  *
@@ -85,7 +91,11 @@ bool RawFile::acquire(int currentTime) {
 void RawFile::Streaming_And_Recording_If(int currentTime) {
 
   if (RawFile::acquire(currentTime)) {
-    if (Record) {
+        
+  current=micros();
+    
+    if (Record) 
+    {
       byte buffer[SIZE_BUFFER];
       byte* ptr = buffer;
 
@@ -95,7 +105,17 @@ void RawFile::Streaming_And_Recording_If(int currentTime) {
 
       frec.write(buffer, sizeof(buffer));
       
-      //frec.flush();
+      SaveTime++;
+      if(SaveTime==10000)
+      {
+        current=micros();
+        frec.flush();
+        last=micros();
+        difference=last-current;
+        Serial.println(difference);
+        SaveTime=0;
+      }
+
     }
 
     _ComUART1.mainUART(csvData.earHB, csvData.heartHB / 3, csvData.breath/3 , csvData.therm / 2, csvData.accelx * 15, csvData.accely * 15, csvData.accelz * 15);
