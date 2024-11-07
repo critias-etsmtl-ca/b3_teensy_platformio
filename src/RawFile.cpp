@@ -103,23 +103,50 @@ void RawFile::Streaming_And_Recording_If(int currentTime) {
       ptr += sizeof(AudioMic.audio_buffer);
       memcpy(ptr, &csvData, sizeof(csvData));
 
-      frec.write(buffer, sizeof(buffer));
+      if(!frec.write(buffer, sizeof(buffer)))
+      {
+        Record=0;
+        Start_Recording_Button_First_Clicked=1;
+        SaveTime=0;
+        return;
+      }
       
       SaveTime++;
-      if(SaveTime==10000)
+      if(SaveTime>=20000)
       {
-        current=micros();
         frec.flush();
         last=micros();
         difference=last-current;
         Serial.println(difference);
         SaveTime=0;
       }
+    }
 
+          static long int tx = 0;
+    char FileBuffer[50];
+    // Faire la meme chose pour l'ecriture SD static int tx = 0;
+    tx++;
+    
+    if (tx == 20) {
+      sprintf(FileBuffer, "%d,%d,%d,%d,%d,%f,%f,%f",
+              csvData.currentTime,
+              csvData.earHB,
+              csvData.heartHB,
+              csvData.breath,
+              csvData.therm,
+              csvData.accelx,
+              csvData.accely,
+              csvData.accelz);
+      Serial.println(FileBuffer);
+      tx = 0;
     }
 
     _ComUART1.mainUART(csvData.earHB, csvData.heartHB / 3, csvData.breath/3 , csvData.therm / 2, csvData.accelx * 15, csvData.accely * 15, csvData.accelz * 15);
 
+
+        last=micros();
+        difference=last-current;
+        Serial.println(difference);
   }
 }
 
