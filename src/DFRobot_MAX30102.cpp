@@ -12,6 +12,48 @@
  */
 #include <DFRobot_MAX30102.h>
 
+uint32_t DFRobot_MAX30102::readLatestSample() {
+    uint8_t writePointer;
+    uint8_t readPointer;
+    uint8_t temp[3];
+    uint32_t sample = 0;
+
+    // Lire la position actuelle du FIFO Write Pointer (registre 0x06)
+    readReg(MAX30102_FIFOWRITEPTR, &writePointer, 1);
+
+    // Calculer la nouvelle position pour le FIFO Read Pointer
+    readPointer = (writePointer - 1) & 0x1F; // Modulo 32 pour gérer la FIFO circulaire
+
+    // Écrire le nouveau Read Pointer dans le registre 0x04
+    writeReg(MAX30102_FIFOREADPTR, &readPointer, 1);
+
+    // Lire les 3 octets de données dans le registre FIFO Data (registre 0x07)
+    readReg(MAX30102_FIFODATA, temp, 3);
+
+    // Combiner les 3 octets en une valeur 20 bits (18 bits utiles)
+    sample = ((uint32_t)temp[0] << 16) | ((uint32_t)temp[1] << 8) | (uint32_t)temp[2];
+    sample &= 0x3FFFF; // Conserver uniquement les 18 bits utiles
+
+    return sample;
+}
+
+
+uint32_t DFRobot_MAX30102::ReadOnTime()
+{
+    uint8_t temp[3];
+    uint8_t tempex;
+    uint32_t tempBuf=0;
+    
+    readReg(MAX30102_FIFODATA, temp, 3);
+    tempex = temp[0];
+    temp[0] = temp[2];
+    temp[2] = tempex;
+
+    memcpy(&tempBuf, temp, 3*sizeof(temp[0]));
+    tempBuf &= 0x3FFFF;
+    return tempBuf;
+}
+
 DFRobot_MAX30102::DFRobot_MAX30102(void)
 {
 
@@ -458,20 +500,4 @@ uint8_t DFRobot_MAX30102::readReg(uint8_t reg, const void* pBuf, uint8_t size)
     _pBuf[i] = _pWire->read();
   }
   return size;
-}
-
-uint32_t DFRobot_MAX30102::ReadOnTime()
-{
-    uint8_t temp[3];
-    uint8_t tempex;
-    uint32_t tempBuf=0;
-    
-    readReg(MAX30102_FIFODATA, temp, 3);
-    tempex = temp[0];
-    temp[0] = temp[2];
-    temp[2] = tempex;
-
-    memcpy(&tempBuf, temp, 3*sizeof(temp[0]));
-    tempBuf &= 0x3FFFF;
-    return tempBuf;
 }

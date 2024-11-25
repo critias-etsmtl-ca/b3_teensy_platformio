@@ -112,17 +112,17 @@ void RawFile::Streaming_And_Recording_If(int currentTime) {
       }
       
       SaveTime++;
-      if(SaveTime>=20000)
+      if(SaveTime>=150000) //every 5 mins
       {
         frec.flush();
         last=micros();
         difference=last-current;
         Serial.println(difference);
         SaveTime=0;
-      }
+      } 
     }
 
-          static long int tx = 0;
+    static long int tx = 0;
     char FileBuffer[50];
     // Faire la meme chose pour l'ecriture SD static int tx = 0;
     tx++;

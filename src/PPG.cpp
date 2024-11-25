@@ -38,7 +38,7 @@ PPG::PPG(){
  * @return La valeur acquise du capteur PPG en tant qu'entier signé (int16_t).
  */
 int16_t PPG::acquire(){
-  int16_t Signal = particleSensor.ReadOnTime();
+  int16_t Signal = particleSensor.readLatestSample();
   //Serial.print("fin PPG     : ");
   //Serial.println(micros());
   return Signal;
