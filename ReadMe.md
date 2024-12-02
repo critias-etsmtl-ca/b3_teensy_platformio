@@ -12,8 +12,15 @@ Visual Studio Code (VS Code) is a lightweight and extensible code editor that al
    - Stored in:  
      **`C:\Users\<username>\AppData\Roaming\Code\`**  
      This folder includes:
-     - **Settings**: User-specific configurations and preferences.
-     - **Extensions**: Installed extensions and plugins, including PlatformIO.
+User:
+Contains user-specific settings and preferences (e.g., settings.json, keybindings.json).
+These files define how your VS Code is configured (e.g., themes, shortcuts).
+
+CachedData, CachedExtensionVSIXs, CachedProfilesData:
+Temporary files and cached data for extensions and profiles.
+
+Code Cache:
+Caches for optimizing startup and loading of VS Code.
 
 3. **Temporary and Cache Files**  
    - Found in:  
