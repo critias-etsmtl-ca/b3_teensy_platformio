@@ -147,7 +147,17 @@ When using PlatformIO for the first time to flash a Teensy, clicking on the **Pl
 By the end of this process, your environment will be fully set up, and you can inspect the newly created folders in **`.platformio`**. This ensures your system has all the necessary tools to work with Teensy boards.
 
 # **Modify Parameters**
-Edit the necessary parameters in your project files according to your requirements.
+In order to have proper sampling frequency for sensors, you need to modify the file "AudioStream.h". you can find it here: **`C:\Users\<username>\.platformio\packages\framework-arduinoteensy\cores\teensy4`** 
+You need to modify :
+
+line 54 ->  #define AUDIO_BLOCK_SAMPLES  128
+line 58 ->  #define AUDIO_SAMPLE_RATE_EXACT 44100.0f 
+
+
+by
+
+line 54 ->  #define AUDIO_BLOCK_SAMPLES  48
+line 58 ->  #define AUDIO_SAMPLE_RATE_EXACT 48000.0f 
 
 ---
 
