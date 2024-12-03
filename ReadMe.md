@@ -26,8 +26,6 @@ These files are essential for running VS Code and include binaries, libraries, a
 - **Dynamic Link Libraries (DLLs)**: Support VS Code’s functionality.  
 - **Localization Files**: Provide resources for multilingual support.
 
----
-
 ## **2. User Data and Configurations**
 
 This folder contains user-specific settings, extensions, and cached data.
@@ -47,8 +45,6 @@ This folder contains user-specific settings, extensions, and cached data.
 
 - **Code Cache**:  
   Speeds up startup by caching application components.
-
----
 
 ## **3. Extensions**
 
