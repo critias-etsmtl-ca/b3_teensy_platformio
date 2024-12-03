@@ -1,4 +1,4 @@
-### **1. Overview of the Software Architecture of VS Code and PlatformIO**
+### *1. Overview of the Software Architecture of VS Code and PlatformIO*
 
 # **VS Code Architecture**
 
