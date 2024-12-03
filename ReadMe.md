@@ -162,9 +162,8 @@ line 58 ->  #define AUDIO_SAMPLE_RATE_EXACT 48000.0f
 ---
 
 # **Flash**
-1. Build the project by clicking the **PlatformIO Build** icon in the bottom toolbar.
-2. Flash the Teensy 4.1 using the appropriate PlatformIO command or GUI option.
+After building the project, you can Flash the Teensy 4.1 by clicking on the **PlatformIO Flash** icon in the bottom toolbar.
 
 ---
 
-This setup ensures your development environment is ready for building and flashing embedded projects using VS Code and PlatformIO.
+This setup ensures your development environment is ready for building and flashing Teensy using VS Code and PlatformIO.
