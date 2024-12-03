@@ -17,26 +17,39 @@ Follow these steps to configure VS Code with PlatformIO for flashing the Teensy 
 
 ---
 
-### **3. Install Git**
-1. Download and install Git:  
+### **3. Install Git**  
+This step is necessary only if you plan to use **GitLab** for this project.
+
+1. **Download and Install Git**:  
    [Download Git](https://git-scm.com/downloads/win)
-2. During installation, select **default settings**.
+2. Follow the installation wizard and select the **default settings**.
 
 ---
 
 ### **4. Download the Project**
-1. Access the project repository:  
-   [Project Repository](https://gitlab.critias.ca/critias_projects/ms/MS_Mohammed_Raki/b3_teensy_platformio)
-2. Clone the repository using VS Code:
-   - Open the repository page.
-   - Click **Code** and select **HTTPS**.
-   - Use the "Open with VS Code" option in your browser.
-   - Choose a folder to clone the project, then select:
-     - **Open**: Opens the project in the current window.
-     - **Open in New Window**: Opens the project in a separate window.
-     - **Add to Workspace**: Adds the project to an existing workspace.
 
----
+#### **A. Using GitLab**
+a. **Access the Project Repository**:  
+   [Project Repository](https://gitlab.critias.ca/critias_projects/ms/MS_Mohammed_Raki/b3_teensy_platformio)
+
+b. **Clone the Repository Using VS Code**:
+   - Go to the repository page.
+   - Click on **Code** and select **HTTPS**.
+   - In your browser, use the **Open with VS Code** option.
+   - Choose a folder where you want to clone the project. Once selected, VS Code will provide the following options:
+     - **Open**: Opens the project in the current window.
+     - **Open in New Window**: Opens the project in a new VS Code window.
+     - **Add to Workspace**: Adds the project to your existing workspace.
+
+#### **B. Without GitLab**
+a. **Access the Project Repository**:  
+   [Project Repository](https://gitlab.critias.ca/critias_projects/ms/MS_Mohammed_Raki/b3_teensy_platformio)
+
+b. **Download the Repository as a ZIP File**:
+   - Go to the repository page.
+   - Click **Code** and select **Download ZIP**.
+   - Extract the ZIP file to your desired location.  
+
 
 # **Overview of the Software Architecture of VS Code and PlatformIO**
 
