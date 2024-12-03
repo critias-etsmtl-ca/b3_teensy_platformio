@@ -121,13 +121,37 @@ PlatformIO is an integrated development environment (IDE) for embedded systems, 
 
 ---
 
+# **Build the Project to Generate Necessary Libraries**
+
+When using PlatformIO for the first time to flash a Teensy, clicking on the **PlatformIO Build** icon in the bottom toolbar initiates the setup process. During this step, PlatformIO automatically downloads and installs all the required components, including:
+   - **Framework-ArduinoTeensy**: Provides the Arduino core for Teensy boards.
+   - **Libraries**: Any dependencies defined in the project.
+   - **Toolchain**: Compilers and linkers specific to ARM Cortex-M microcontrollers.
+   - **Cores**: Drivers and hardware specifications for the Teensy board.
+
+  After the build process, you'll notice changes in the directory structure at:  
+   **`C:\Users\<username>\.platformio\`**  
+   
+   This path is PlatformIO's user directory, where it manages packages and tools. By comparing the folder contents before and after the first build, you'll see the creation of several folders, such as:
+
+   - **`packages`**: Contains the installed frameworks, toolchains, and utilities.
+   - **`platforms`**: Contains specific hardware platform files for Teensy.
+   - **`libdeps`**: Stores project-specific libraries.
+
+### **What Happens During the Build Process**
+1. PlatformIO checks for the required components included in the platformIO.ini file.
+2. If missing, it downloads them from its repositories.
+3. It installs and configures the packages to suit the Teensy platform.
+4. Finally, it compiles the source code to generate the firmware binary.
+
+By the end of this process, your environment will be fully set up, and you can inspect the newly created folders in **`.platformio`**. This ensures your system has all the necessary tools to work with Teensy boards.
 
 # **Modify Parameters**
 Edit the necessary parameters in your project files according to your requirements.
 
 ---
 
-# **Build and Flash**
+# **Flash**
 1. Build the project by clicking the **PlatformIO Build** icon in the bottom toolbar.
 2. Flash the Teensy 4.1 using the appropriate PlatformIO command or GUI option.
 
