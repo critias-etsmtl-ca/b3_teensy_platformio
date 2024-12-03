@@ -1,3 +1,43 @@
+# **Setting Up the Environment**
+
+Follow these steps to configure VS Code with PlatformIO for flashing the Teensy 4.1:
+
+---
+
+## **1. Install VS Code**
+   Download and install VS Code:  
+   [Download VS Code](https://code.visualstudio.com/docs/setup/windows)
+
+
+---
+
+### **2. Install PlatformIO**
+   Install the PlatformIO extension in VS Code:  
+   [Install PlatformIO](https://platformio.org/install/ide?install=vscode)
+
+---
+
+### **3. Install Git**
+1. Download and install Git:  
+   [Download Git](https://git-scm.com/downloads/win)
+2. During installation, select **default settings**.
+
+---
+
+### **4. Download the Project**
+1. Access the project repository:  
+   [Project Repository](https://gitlab.critias.ca/critias_projects/ms/MS_Mohammed_Raki/b3_teensy_platformio)
+2. Clone the repository using VS Code:
+   - Open the repository page.
+   - Click **Code** and select **HTTPS**.
+   - Use the "Open with VS Code" option in your browser.
+   - Choose a folder to clone the project, then select:
+     - **Open**: Opens the project in the current window.
+     - **Open in New Window**: Opens the project in a separate window.
+     - **Add to Workspace**: Adds the project to an existing workspace.
+
+---
+
 # **Overview of the Software Architecture of VS Code and PlatformIO**
 
 ---
@@ -81,51 +121,6 @@ PlatformIO is an integrated development environment (IDE) for embedded systems, 
 
 ---
 
-# **Setting Up the Environment**
-
-Follow these steps to configure VS Code with PlatformIO for flashing the Teensy 4.1:
-
----
-
-## **1. Install VS Code**
-1. Download and install VS Code:  
-   [Download VS Code](https://code.visualstudio.com/docs/setup/windows)
-2. Installation creates the following directories:
-   - **Core Files:**  
-     `C:\Users\<username>\AppData\Local\Programs\Microsoft VS Code\`  
-   - **User Configurations:**  
-     `C:\Users\<username>\AppData\Roaming\Code\`
-
----
-
-### **2. Install PlatformIO**
-1. Install the PlatformIO extension in VS Code:  
-   [Install PlatformIO](https://platformio.org/install/ide?install=vscode)
-2. Post-installation, PlatformIO files are located at:  
-   `C:\Users\<username>\.vscode\extensions\platformio.platformio-ide-<version>\`
-
----
-
-### **3. Install Git**
-1. Download and install Git:  
-   [Download Git](https://git-scm.com/downloads/win)
-2. During installation, select **default settings**.
-
----
-
-### **4. Download the Project**
-1. Access the project repository:  
-   [Project Repository](https://gitlab.critias.ca/critias_projects/ms/MS_Mohammed_Raki/b3_teensy_platformio)
-2. Clone the repository using VS Code:
-   - Open the repository page.
-   - Click **Code** and select **HTTPS**.
-   - Use the "Open with VS Code" option in your browser.
-   - Choose a folder to clone the project, then select:
-     - **Open**: Opens the project in the current window.
-     - **Open in New Window**: Opens the project in a separate window.
-     - **Add to Workspace**: Adds the project to an existing workspace.
-
----
 
 # **Modify Parameters**
 Edit the necessary parameters in your project files according to your requirements.
