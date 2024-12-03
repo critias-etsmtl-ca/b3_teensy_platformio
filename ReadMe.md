@@ -1,10 +1,10 @@
 # **I. Overview of the Software Architecture of VS Code and PlatformIO**
 
+---
+
 # **VS Code Architecture**
 
 Visual Studio Code (VS Code) is designed with a modular architecture that supports extensibility and efficient coding across multiple programming languages. Its structure is organized into folders and files, each with a specific role.
-
----
 
 ## **1. Core Executable Files**
 
