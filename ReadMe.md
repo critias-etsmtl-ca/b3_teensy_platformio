@@ -56,10 +56,6 @@ Extensions enhance VS Code by providing support for new languages, tools, and fe
 #### **File Location**  
 `C:\Users\<username>\.vscode\extensions\`
 
-#### **Files Used**
-- **`.vsix`:** Files for manually installing extensions.  
-- **Extension-Specific Files:** Include JSON, JavaScript, or TypeScript files defining extension behavior.
-
 ---
 
 ## **II. PlatformIO Architecture**
