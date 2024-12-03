@@ -1,56 +1,68 @@
-# **1. Overview of the Software Architecture of VS Code and PlatformIO**
+# **I. Overview of the Software Architecture of VS Code and PlatformIO**
 
-## **VS Code Architecture**
+# **VS Code Architecture**
 
-Visual Studio Code (VS Code) features a modular architecture designed for extensibility and efficient coding across multiple languages. Its structure is organized into specific directories and files, each serving a distinct role.
-
----
-
-## **Core Executable Files**
-These files are essential for running VS Code and include the primary binaries and libraries.
-
-### **Installation Paths**:
-- **User Setup** (single-user installation):  
-  `C:\Users\<username>\AppData\Local\Programs\Microsoft VS Code\`
-- **System Setup** (multi-user installation):  
-  `C:\Program Files\Microsoft VS Code\`
-
-### **Key Files**:
-- **`Code.exe`**: The main executable for launching VS Code.
-- **Dynamic Link Libraries (DLLs)**: Provide support for various application features.
-- **Localization Files**: Enable language support for different regions.
+Visual Studio Code (VS Code) is designed with a modular architecture that supports extensibility and efficient coding across multiple programming languages. Its structure is organized into folders and files, each with a specific role.
 
 ---
 
-## **User Data and Configurations**
-This directory contains user-specific settings, extensions, and cache data.
+## **1. Core Executable Files**
 
-### **Location**:
+These files are essential for running VS Code and include binaries, libraries, and localization resources.
+
+### **File Locations**
+
+- **User Setup**:  
+  `C:\Users\<username>\AppData\Local\Programs\Microsoft VS Code\`  
+  *(For installations available to the current user only.)*
+
+- **System Setup**:  
+  `C:\Program Files\Microsoft VS Code\`  
+  *(For installations available to all users on the system.)*
+
+### **Important Files**
+
+- **`Code.exe`**: The primary executable file that launches VS Code.  
+- **Dynamic Link Libraries (DLLs)**: Support VS Code’s functionality.  
+- **Localization Files**: Provide resources for multilingual support.
+
+---
+
+## **2. User Data and Configurations**
+
+This folder contains user-specific settings, extensions, and cached data.
+
+### **File Location**  
 `C:\Users\<username>\AppData\Roaming\Code\`
 
-### **Key Subdirectories**:
-- **`User`**: Stores personal settings and preferences.
-  - `settings.json`: Global settings for themes, editor behavior, etc.
-  - `keybindings.json`: Custom keyboard shortcuts.
-  - `snippets`: User-defined code snippets for faster coding.
-- **`CachedData`, `CachedExtensionVSIXs`, `CachedProfilesData`**: Temporary and cached files for extensions, profiles, and performance optimization.
-- **`Code Cache`**: Enhances startup performance by caching application components.
+### **Key Subfolders**
+
+- **User**: Stores personal configurations:
+  - `settings.json`: Defines global settings like themes and editor behavior.
+  - `keybindings.json`: Customizes keyboard shortcuts.
+  - `snippets`: Contains user-defined code snippets for faster development.
+  
+- **CachedData, CachedExtensionVSIXs, CachedProfilesData**:  
+  Temporary files that improve performance and manage extensions or profiles.
+
+- **Code Cache**:  
+  Speeds up startup by caching application components.
 
 ---
 
-## **Extensions**
-Extensions add functionality to VS Code, such as language support, themes, debugging tools, and more.
+## **3. Extensions**
 
-### **Location**:
+Extensions enhance VS Code by introducing new languages, themes, tools, and features.
+
+### **File Location**  
 `C:\Users\<username>\.vscode\extensions\`
 
-### **Key Files**:
-- **`.vsix`**: Files for manually installing extensions.
-- **Extension-Specific Files**: May include JSON, JavaScript, or TypeScript files defining the extension's behavior.
+### **Files Used**
+
+- **`.vsix`**: Files for manually installing extensions.  
+- **Extension-Specific Files**: Includes JSON, JavaScript, or TypeScript files that define the extension’s behavior.
 
 ---
-
-This structure enables VS Code's versatility, allowing users to customize and extend its functionality to meet their development needs efficiently.
 
 #### **PlatformIO Architecture**
 PlatformIO is an integrated development environment (IDE) for embedded systems, commonly used as an extension in VS Code. It comprises:
