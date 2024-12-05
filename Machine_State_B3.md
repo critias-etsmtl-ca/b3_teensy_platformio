@@ -8,7 +8,7 @@ stateDiagram-v2
 state if_state1 <<choice>>
 state if_state2 <<choice>>
 
-    [*] -->void
+    [*] -->void: Power On BRAMS BIO BOX
     
      void-->Stream : Running Streaming from the Computer Application
 
@@ -16,7 +16,9 @@ state if_state2 <<choice>>
 
     if_state2-->Record : if(SD Exists)
 
-    Record-->RecordAndStream : Running Streaming from the Computer Application
+    Record-->RecordAndStream : Run Streaming from the Computer Application
+
+    Record-->void : Click on Stop Recording Button || SD CARD is removed
 
     if_state2 --> void : if(SD Not Exists)
 
@@ -28,5 +30,7 @@ state if_state2 <<choice>>
 
 
     RecordAndStream --> Stream : Click on Stop Recording Button || SD CARD is removed
+
+    RecordAndStream --> Record : Stop Streaming from the Computer Application
 
 ```
