@@ -28,6 +28,8 @@ stateDiagram-v2
 
     RecordAndStream --> CleanBufferAndCloseFile : Click on Stop Recording Button
 
+     RecordAndStream --> Stream : SD CARD is removed
+
     CleanBufferAndCloseFile --> Stream
 
 

@@ -112,7 +112,7 @@ void RawFile::Streaming_And_Recording_If(int currentTime) {
       }
       
       SaveTime++;
-      if(SaveTime>=150000) //every 5 mins
+      if(SaveTime>=(Period_Of_Auto_Saving/2)) //every 5 mins
       {
         frec.flush();
         last=micros();
@@ -127,7 +127,7 @@ void RawFile::Streaming_And_Recording_If(int currentTime) {
     // Faire la meme chose pour l'ecriture SD static int tx = 0;
     tx++;
     
-    if (tx == 20) {
+    if (tx == (SamplingRateOfStreaminandRecording/SamplingRateOfWritingToTheTerminal)) {
       sprintf(FileBuffer, "%d,%d,%d,%d,%d,%f,%f,%f",
               csvData.currentTime,
               csvData.earHB,
