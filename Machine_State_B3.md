@@ -4,10 +4,21 @@
 title: Teensy Machine State
 ---
 stateDiagram-v2
-    [*] --> Stream
 
+state if_state1 <<choice>>
+state if_state2 <<choice>>
 
-    state if_state1 <<choice>>
+    [*] -->void
+    
+     void-->Stream : Running Streaming from the Computer Application
+
+     void-->if_state2 : Click on Start Recording Button
+
+    if_state2-->Record : if(SD Exists)
+
+    Record-->RecordAndStream : Running Streaming from the Computer Application
+
+    if_state2 --> void : if(SD Not Exists)
 
     Stream --> if_state1 : Click on Start Recording Button
 
