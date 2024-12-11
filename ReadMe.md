@@ -159,18 +159,85 @@ When using PlatformIO for the first time to flash a Teensy, clicking on the **Pl
 
 By the end of this process, your environment will be fully set up, and you can inspect the newly created folders in **`.platformio`**. This ensures your system has all the necessary tools to work with Teensy boards.
 
-# **Modify Parameters**
-In order to have proper sampling frequency for sensors, you need to modify the file "AudioStream.h". you can find it here: **`C:\Users\<username>\.platformio\packages\framework-arduinoteensy\cores\teensy4`** 
-You need to modify :
+### **Modify Parameters**
 
-line 54 ->  #define AUDIO_BLOCK_SAMPLES  128
-line 58 ->  #define AUDIO_SAMPLE_RATE_EXACT 44100.0f 
+To ensure the correct sampling frequency for the audio, and to configure the exact sensors, you need to update specific files and configurations as outlined below.
 
+---
 
-by
+#### **1. Update for audio sampling rate `AudioStream.h`**
+File Path:  
+`C:\Users\<username>\.platformio\packages\framework-arduinoteensy\cores\teensy4\AudioStream.h`
 
-line 54 ->  #define AUDIO_BLOCK_SAMPLES  48
-line 58 ->  #define AUDIO_SAMPLE_RATE_EXACT 48000.0f 
+Update the following lines:  
+- **Line 54**  
+  Replace:  
+  ```cpp
+  #define AUDIO_BLOCK_SAMPLES 128
+  ```  
+  With:  
+  ```cpp
+  #define AUDIO_BLOCK_SAMPLES 48
+  ```  
+
+- **Line 58**  
+  Replace:  
+  ```cpp
+  #define AUDIO_SAMPLE_RATE_EXACT 44100.0f
+  ```  
+  With:  
+  ```cpp
+  #define AUDIO_SAMPLE_RATE_EXACT 48000.0f
+  ```  
+
+---
+
+#### **2. Configure PPG Sensor Settings**
+Depending on whether you use the **PulseSensor PPG (analog output)** or **MAX30102**, ensure the corresponding settings are adjusted in your code:
+
+##### **If using PulseSensor PPG (Analog Output):**
+1. **Comment the initialization for MAX30102 in `main.c`**:
+   ```cpp
+   // while (!particleSensor.begin()) {
+   //   Serial.println("MAX30102 was not found");
+   //   delay(1000);
+   // }
+   // particleSensor.sensorConfiguration(//Arguments);
+   ```
+   
+2. **Modify `PPG.cpp` for sensor configuration:**  
+   - Comment this line:
+     ```cpp
+     int16_t Signal = particleSensor.readLatestSample();
+     ```  
+   - Uncomment this line:
+     ```cpp
+     int16_t Signal = analogRead(_PPGpin);
+     ```
+
+##### **If using MAX30102:**
+1. **Uncomment the initialization for MAX30102 in `main.c`**:
+   ```cpp
+   while (!particleSensor.begin()) {
+     Serial.println("MAX30102 was not found");
+     delay(1000);
+   }
+   particleSensor.sensorConfiguration(//Arguments);
+   ```
+
+2. **Modify `PPG.cpp`:**  
+   - Uncomment this line:
+     ```cpp
+     int16_t Signal = particleSensor.readLatestSample();
+     ```  
+   - Comment this line:
+     ```cpp
+     int16_t Signal = analogRead(_PPGpin);
+     ```
+
+---
+
+These changes ensure compatibility and proper operation of your platform based on the sensor type and sampling frequency requirements.
 
 ---
 
