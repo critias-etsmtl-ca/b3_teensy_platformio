@@ -7,10 +7,6 @@
 #define SIZE_BUFFER_AUDIO 192
 #define SIZE_HALF_BUFFER_AUDIO SIZE_BUFFER_AUDIO / 2
 
-#define SamplingRateOfStreaminandRecording 500   //Hz
-#define SamplingRateOfWritingToTheTerminal 20  //Hz
-#define Period_Of_Auto_Saving  300000  //ms
-
 
 class AudioShield{
   public:

@@ -1,6 +1,10 @@
 #ifndef RawFile_h
 #define RawFile_h
 
+#define SamplingRateOfStreaminandRecording 500   //Hz
+#define SamplingRateOfWritingToTheTerminal 20  //Hz
+#define Period_Of_Auto_Saving  300000  //ms
+
 #include "PPG.h"
 #include "Accel.h"
 #include "ECG.h"
@@ -11,7 +15,8 @@ extern volatile bool Record;
 extern volatile bool Start_Recording_Button_First_Clicked;
 extern volatile bool Stop_Recording_Button_First_Clicked;
 
-typedef struct {
+typedef struct
+{
   int currentTime;
   int16_t earHB;
   int16_t heartHB;
@@ -22,9 +27,8 @@ typedef struct {
   float accelz;
 } csvData;
 
-
-
-class RawFile {
+class RawFile
+{
 public:
   RawFile();
   bool acquire(int currentTime);
@@ -33,17 +37,13 @@ public:
   void CleanbufferAndCloseFile();
   File frec;
   csvData csvData;
+
 private:
-  Gauge _Breathing;  // Create Gauge object with the Gauge class
-  PPG _SignalPPG;    // Create signalPPG object with the PPG class
-  ECG _SignalECG;    // Create signalECG object with the ECG class
-  Accel _Accel;      // Create accel object with the Accel class
+  Gauge _Breathing; // Create Gauge object with the Gauge class
+  PPG _SignalPPG;   // Create signalPPG object with the PPG class
+  ECG _SignalECG;   // Create signalECG object with the ECG class
+  Accel _Accel;     // Create accel object with the Accel class
   ComUART _ComUART1;
 };
-
-
-
-
-
 
 #endif

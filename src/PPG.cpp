@@ -13,7 +13,8 @@ extern DFRobot_MAX30102 particleSensor;
  *
  * @param PPGpin Le numéro du pin auquel est connecté le capteur PPG pour cet objet.
  */
-PPG::PPG(int PPGpin){
+PPG::PPG(int PPGpin)
+{
   _PPGpin = PPGpin;
 }
 
@@ -25,7 +26,8 @@ PPG::PPG(int PPGpin){
  * Cela signifie que si aucun pin n'est spécifié lors de la création de l'objet, le capteur PPG sera configuré pour utiliser le pin A2 par défaut.
  * Vous pouvez ensuite utiliser les fonctions PPG::setPPGpin et PPG::getPPGpin pour modifier ou récupérer le pin utilisé.
  */
-PPG::PPG(){
+PPG::PPG()
+{
   _PPGpin = A2;
 }
 
@@ -37,8 +39,9 @@ PPG::PPG(){
  *
  * @return La valeur acquise du capteur PPG en tant qu'entier signé (int16_t).
  */
-int16_t PPG::acquire(){
-//  int16_t Signal = analogRead(_PPGpin);
+int16_t PPG::acquire()
+{
+  //  int16_t Signal = analogRead(_PPGpin);
   int16_t Signal = particleSensor.readLatestSample();
   return Signal;
 }
@@ -52,10 +55,10 @@ int16_t PPG::acquire(){
  *
  * @param PPGpin Le numéro du pin auquel est connecté le capteur PPG.
  */
-void PPG::setPPGpin(int PPGpin){
+void PPG::setPPGpin(int PPGpin)
+{
   _PPGpin = PPGpin;
 }
-
 
 /**
  * @brief Obtient le numéro du pin utilisé pour le capteur PPG (Photopléthysmographie).
@@ -65,6 +68,7 @@ void PPG::setPPGpin(int PPGpin){
  *
  * @return Le numéro du pin auquel est connecté le capteur PPG.
  */
-int PPG::getPPGpin(){
+int PPG::getPPGpin()
+{
   return _PPGpin;
 }
