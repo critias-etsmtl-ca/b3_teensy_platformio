@@ -18,7 +18,20 @@ Follow these steps to configure VS Code with PlatformIO for flashing the Teensy 
 ---
 
 ## **3. Install LIS3DH Library**
-    you need to install LIS3DH Library, simply use the Arduino Library Manager and search for "Adafruit LIS3DH" and install the library.
+
+Navigate to the Library Manager:
+   In the PlatformIO Home interface, click Libraries.
+
+Search for the LIS3DH library:
+   Type LIS3DH or DFRobot LIS3DH in the search bar.
+
+Select the correct library:
+   Locate the DFRobot_LIS3DH library from the search results.
+   Confirm it matches the desired library (check the documentation or repository link).
+
+Install the library:
+   Click the Install button for the appropriate version of the library.
+   Wait for the installation process to complete.
 
 ## **4. Install Git**  
 This step is necessary only if you plan to use **GitLab** for this project.
