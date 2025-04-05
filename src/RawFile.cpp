@@ -135,9 +135,9 @@ void RawFile::Streaming_And_Recording_If(int currentTime)
       if (SaveTime >= (Period_Of_Auto_Saving / 2)) // every 5 mins
       {
         frec.flush();
-        last = micros();
-        difference = last - current;
-        Serial.println(difference);
+        //last = micros();
+        //difference = last - current;
+        //Serial.println(difference);
         SaveTime = 0;
       }
     }
