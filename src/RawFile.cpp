@@ -112,7 +112,7 @@ void RawFile::Streaming_And_Recording_If(int currentTime)
   if (RawFile::acquire(currentTime))
   {
 
-    current = micros();
+    //current = micros();
 
     if (Record)
     {
@@ -164,8 +164,8 @@ void RawFile::Streaming_And_Recording_If(int currentTime)
 
     _ComUART1.mainUART(csvData.earHB, csvData.heartHB / 3, csvData.breath / 3, csvData.therm / 2, csvData.accelx * 15, csvData.accely * 15, csvData.accelz * 15);
 
-    last = micros();
-    difference = last - current;
+    //last = micros();
+    //difference = last - current;
 
     // uncoment if you want to calculate to time consumption while Streaming and Recording
   /*  
