@@ -69,15 +69,16 @@ void setup()
 //Note: Comment this part of code if you are not using the MAX30102 in the platform.--------------------------------------------
 
   // Setup the MAX30102
-  while (!particleSensor.begin()) {
-    Serial.println("MAX30102 was not found");
-    delay(1000);
-  }
+//  while (!particleSensor.begin()) {
+//    Serial.println("MAX30102 was not found");
+//    delay(1000);
+//  }
   // Configure the MAX30102 
-  particleSensor.sensorConfiguration(/*ledBrightness=*/0xFF, /*sampleAverage=*/SAMPLEAVG_1, \
-                                  /*ledMode=*/MODE_REDONLY, /*sampleRate=*/SAMPLERATE_800, \
-                                  /*pulseWidth=*/PULSEWIDTH_411, /*adcRange=*/ADCRANGE_16384);
-  
+
+//  particleSensor.sensorConfiguration(/*ledBrightness=*/0xFF, /*sampleAverage=*/SAMPLEAVG_1, \
+//                                  /*ledMode=*/MODE_REDONLY, /*sampleRate=*/SAMPLERATE_800, \
+//                                  /*pulseWidth=*/PULSEWIDTH_411, /*adcRange=*/ADCRANGE_16384);
+//  
   //-----------------------------------------------------------------------------------------------------------------------------
 }
 

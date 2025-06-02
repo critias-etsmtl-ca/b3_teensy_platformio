@@ -41,8 +41,8 @@ PPG::PPG()
  */
 int16_t PPG::acquire()
 {
-  //  int16_t Signal = analogRead(_PPGpin);
-  int16_t Signal = particleSensor.readLatestSample();
+  int16_t Signal = analogRead(_PPGpin);
+//  int16_t Signal = particleSensor.readLatestSample();
   return Signal;
 }
 
